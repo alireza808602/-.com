@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>فرم ثبت‌نام کلاس قرآن</title>
+<style>
+    /* فونت‌ها و استایل‌های عمومی */
+    @import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;500;700;900&display=swap');
+    body {
+        font-family: 'Vazirmatn', sans-serif;
+        background-color: #f7f3e8; /* رنگ زمینه روشن و سنتی */
+        margin: 0;
+        padding: 0;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        min-height: 100vh;
+    }
+    .container {
+        background-color: #ffffff;
+        border-radius: 15px;
+        box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+        padding: 30px;
+        width: 95%;
+        max-width: 480px;
+        border: 1px solid #e0d6c3;
+    }
+    h2 {
+        text-align: center;
+        color: #4a2c1c; 
+        margin-bottom: 25px;
+        border-bottom: 2px solid #a08f7a;
+        padding-bottom: 10px;
+    }
+    label {
+        font-weight: 700;
+        margin-top: 12px;
+        display: block;
+        color: #3d2b1e;
+        font-size: 16px;
+    }
+    input, select, textarea {
+        width: 100%;
+        padding: 12px;
+        border: 1px solid #b09f8f;
+        border-radius: 8px;
+        margin-top: 6px;
+        font-size: 15px;
+        box-sizing: border-box; 
+        transition: border-color 0.3s;
+    }
+    input:focus, select:focus, textarea:focus {
+        border-color: #6d4c41;
+        outline: none;
+    }
+    textarea {
+        resize: vertical;
+        min-height: 100px;
+    }
+    button {
+        background-color: #6d4c41; 
+        color: white;
+        border: none;
+        cursor: pointer;
+        font-weight: 900;
+        margin-top: 20px;
+        padding: 13px;
+        transition: 0.3s;
+        border-radius: 8px;
+        width: 100%; /* دکمه تمام عرض */
+    }
+    button:hover:not(:disabled) {
+        background-color: #4e342e;
+        transform: translateY(-1px);
+    }
+    button:disabled {
+        background-color: #a1887f;
+        cursor: not-allowed;
+    }
+    #success-message {
+        display: none;
+        background-color: #e8f5e9; /* سبز روشن */
+        color: #2e7d32; /* سبز تیره */
+        border: 1px solid #81c784;
+        border-radius: 8px;
+        padding: 15px;
+        text-align: center;
+        margin-top: 20px;
+        font-weight: bold;
+        box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    }
+</style>
+</head>
+<body>
+<div class="container">
+    <h2>ثبت‌نام در کلاس‌های قرآن</h2>
+
+    <!-- **لینک Formspree شما مستقیماً در اینجا قرار داده شده است:** -->
+    <form id="quranForm" action="https://formspree.io/f/mdalbdwa" method="POST"> 
+        
+        <label for="name">نام و نام خانوادگی:</label>
+        <input type="text" id="name" name="name" placeholder="نام خود را وارد کنید" required>
+
+        <label for="phone">شماره تماس:</label>
+        <input type="text" id="phone" name="phone" placeholder="0912xxxxxxx" required>
+
+        <label for="age">سن:</label>
+        <input type="number" id="age" name="age" min="5" max="100" required>
+
+        <label for="level">سطح فعلی قرآن‌آموز:</label>
+        <select id="level" name="level" required>
+            <option value="">--- سطح را انتخاب کنید ---</option>
+            <option value="مبتدی">مبتدی (آموزش حروف و روخوانی)</option>
+            <option value="متوسط">متوسط (روان‌خوانی و آشنایی با احکام تجوید)</option>
+            <option value="پیشرفته">پیشرفته (تجوید عملی و الحان)</option>
+        </select>
+
+        <label for="classType">نوع کلاس مورد نظر:</label>
+        <select id="classType" name="classType" required>
+            <option value="">--- نوع کلاس را انتخاب کنید ---</option>
+            <option value="روخوانی">روخوانی و روان‌خوانی</option>
+            <option value="تجوید">تجوید و صوت و لحن</option>
+            <option value="حفظ">حفظ جزء (لطفاً جزء مورد نظر را در توضیحات بنویسید)</option>
+        </select>
+
+        <label for="time">زمان و روز پیشنهادی:</label>
+        <input type="text" id="time" name="time" placeholder="مثلاً: شنبه‌ها بعد از ساعت ۵ عصر">
+
+        <label for="note">توضیحات تکمیلی:</label>
+        <textarea id="note" name="note" placeholder="نکته خاصی در مورد کلاس دارید؟"></textarea>
+
+        <button type="submit">ثبت‌نام قطعی</button>
+
+        <div id="success-message">
+            ✅ اطلاعات شما با موفقیت ارسال شد. متشکریم!
+        </div>
+    </form>
+</div>
+
+<script>
+    const form = document.getElementById('quranForm');
+    const successMessage = document.getElementById('success-message');
+    const submitButton = form.querySelector('button[type="submit"]');
+    
+    // فرمسپی برای ارسال AJAX نیاز به تعیین هدر Accept دارد
+    const FORMSPREE_ENDPOINT = form.action; 
+
+    form.addEventListener('submit', async function (e) {
+        e.preventDefault();
+        
+        const formData = new FormData(form);
+        
+        submitButton.disabled = true;
+        submitButton.textContent = 'در حال ارسال...';
+
+        try {
+            const response = await fetch(FORMSPREE_ENDPOINT, {
+                method: 'POST',
+                body: formData,
+                headers: { 
+                    // این هدر تضمین می‌کند که Formspree پاسخ JSON بدهد (اگر در تنظیمات اکانت فعال باشد)
+                    'Accept': 'application/json' 
+                }
+            });
+
+            if (response.ok) {
+                // اگر Formspree با کد 200 پاسخ داد، موفقیت آمیز است.
+                form.reset();
+                successMessage.style.display = 'block';
+                // مخفی کردن فرم پس از ارسال موفق
+                form.style.display = 'none';
+            } else {
+                // در صورت دریافت پاسخ غیر 200
+                const errorData = await response.json();
+                console.error('Formspree Error:', errorData);
+                alert('⚠️ خطایی در ارسال رخ داد. لطفاً مجدداً تلاش کنید. (خطای سرور)');
+                submitButton.disabled = false;
+                submitButton.textContent = 'ثبت‌نام قطعی';
+            }
+        } catch (error) {
+            // خطای شبکه (مثلاً اینترنت قطع باشد)
+            console.error('Network Error:', error);
+            alert('❌ مشکل در اتصال به اینترنت یا سرور. لطفاً بررسی کنید.');
+            submitButton.disabled = false;
+            submitButton.textContent = 'ثبت‌نام قطعی';
+        }
+    });
+</script>
+</body>
+</html>
+
